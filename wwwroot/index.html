@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Inventory Dashboard</h1>
+    <p>Custom ADO.NET Data Service</p>
+</header>
+
+<main>
+    <div class="stats">
+        <div class="card">
+            <p>Total Products</p>
+            <h2 id="totalProducts">0</h2>
+        </div>
+        <div class="card">
+            <p>Total Stock</p>
+            <h2 id="totalStock">0</h2>
+        </div>
+        <div class="card">
+            <p>Inventory Value</p>
+            <h2 id="totalValue">₹0</h2>
+        </div>
+    </div>
+
+    <section class="panel">
+        <h2 id="formTitle">Add Product</h2>
+
+        <form id="productForm">
+            <input type="hidden" id="productId">
+
+            <input type="text" id="name"
+                   placeholder="Product Name" required>
+
+            <input type="number" id="price"
+                   placeholder="Price" min="0"
+                   step="0.01" required>
+
+            <input type="number" id="stock"
+                   placeholder="Stock" min="0"
+                   step="1" required>
+
+            <button type="submit">Save Product</button>
+            <button type="button" class="secondary"
+                    onclick="resetForm()">Cancel</button>
+        </form>
+
+        <p id="message" role="status"></p>
+    </section>
+
+    <section class="panel">
+        <div class="table-header">
+            <h2>Product Inventory</h2>
+            <input type="search" id="search"
+                   placeholder="Search products...">
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product Name</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="productTable"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer>
+    Custom ADO.NET Data Service |
+    ASP.NET Core & SQL Server
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
